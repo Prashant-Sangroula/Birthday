@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Little Universe ♡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CUSTOMIZE: change names shown in speech bubbles in script.js (BOY_NAME, GIRL_NAME) -->
+<div class="sky" aria-hidden="true"></div>
+<div class="flora" id="flora" aria-hidden="true"></div>
+
+<div class="loader" id="loader"><div class="loader-heart">♡</div><p>loading our little world…</p></div>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: Envelope -->
+  <section class="slide active" data-title="Invitation">
+    <div class="scene">
+      <div class="char boy small" style="left:18%;bottom:24%"><div class="flower">🌸</div></div>
+      <div class="char girl float" style="right:14%;top:22%"></div>
+      <button class="envelope" id="envelope" aria-label="Open the envelope">
+        <span class="env-body"></span><span class="env-flap"></span>
+      </button>
+      <div class="invite" id="invite">
+        <p class="hand">pssst... someone very special has a birthday today.</p>
+        <button class="btn" data-goto="1">enter our little universe ♡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: Long-distance world -->
+  <section class="slide" data-title="Our World">
+    <div class="scene world">
+      <p class="hand title">Different places. Same heart. Always us.</p>
+      <div class="house boy-house" id="boyHouse" tabindex="0"><div class="roof"></div><div class="char boy small"></div></div>
+      <div class="house girl-house" id="girlHouse" tabindex="0"><div class="roof"></div><div class="char girl small"></div></div>
+      <svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line id="linkLine" x1="22" y1="60" x2="78" y2="60"/>
+      </svg>
+      <button class="glow-link" id="glowLink" aria-label="Glowing connection">♡</button>
+      <div class="moon">🌙</div>
+      <button class="btn" id="closeDistance">close the distance ♡</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: Gift room -->
+  <section class="slide" data-title="Gifts">
+    <div class="scene">
+      <p class="hand title">pick a gift ♡</p>
+      <div class="gift-grid">
+        <!-- CUSTOMIZE gift content in the GIFTS object in script.js -->
+        <button class="gift" data-gift="memory">🎁<span>memory</span></button>
+        <button class="gift" data-gift="letter">🎀<span>letter</span></button>
+        <button class="gift" data-gift="hug">🧸<span>hug</span></button>
+        <button class="gift" data-gift="distance">💗<span>distance</span></button>
+        <button class="gift locked" data-gift="secret">🔒<span>secret</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: Mini-games -->
+  <section class="slide" data-title="Games">
+    <div class="scene">
+      <p class="hand title">catch my heart ♡</p>
+      <div class="arena" id="arena">
+        <p class="score" id="score">0 / 10</p>
+      </div>
+      <button class="btn" id="startCatch">start</button>
+      <button class="btn alt" id="kissBtn">send me a kiss 💋</button>
+      <div class="kiss-track" id="kissTrack"><span class="kiss">💋</span></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: Cake -->
+  <section class="slide" data-title="Cake">
+    <div class="scene">
+      <p class="hand title" id="cakeText">tap the candles to light them ♡</p>
+      <div class="char boy small loop" style="left:4%;bottom:22%"></div>
+      <div class="char girl small loop" style="right:4%;bottom:22%"></div>
+      <div class="cake">
+        <div class="candles" id="candles">
+          <button class="candle" aria-label="candle"><span class="flame"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span></button>
+        </div>
+        <div class="cake-body"></div>
+      </div>
+      <button class="btn" id="blowBtn">blow out 💨</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: Final letter -->
+  <section class="slide" data-title="Final Letter">
+    <div class="scene">
+      <div class="char boy small" style="left:36%;bottom:30%"></div>
+      <div class="char girl small" style="left:52%;bottom:30%"></div>
+      <button class="heart-env" id="heartEnv" aria-label="Open the letter">💌</button>
+      <div class="letter" id="letter" hidden>
+        <!-- CUSTOMIZE: edit the final letter text here -->
+        <p id="letterText"></p>
+      </div>
+      <button class="btn" id="stayBtn" hidden>stay in our little world ♡</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<!-- Modal for gifts and reveals -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div id="modalBody"></div>
+    <button class="btn alt" id="modalClose">close ♡</button>
+  </div>
+</div>
+
+<div class="speech" id="speech" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>

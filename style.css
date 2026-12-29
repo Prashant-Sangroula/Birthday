@@ -1,0 +1,168 @@
+/* ===== CUSTOMIZE: colors & fonts ===== */
+:root{
+  --pink:#ffc2d6; --blush:#ffb3c7; --cream:#fff6ee; --lav:#d9c8ff;
+  --baby:#bfe3ff; --peach:#ffd7b5; --ink:#5b4650;
+  --hand:"Segoe Script","Comic Sans MS",cursive; --sans:system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:var(--sans);color:var(--ink);
+  background:linear-gradient(#1e1a4d,#4b3a7a 60%,#f3c6dc);touch-action:pan-y}
+.sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/60px 60px;opacity:.35;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.7}}
+.hand{font-family:var(--hand);font-size:clamp(1.1rem,4vw,1.5rem);text-align:center;line-height:1.4}
+
+/* Loader */
+.loader{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;background:var(--cream);color:var(--ink);transition:opacity .6s}
+.loader.hide{opacity:0;pointer-events:none}
+.loader-heart{font-size:3rem;color:var(--blush);animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+
+/* Progress */
+.progress{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.3);z-index:5}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blush),var(--lav));transition:width .5s}
+
+/* Slides */
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;display:flex;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .6s,transform .6s}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.prev{transform:translateX(-40px)}
+.scene{position:relative;width:100%;max-width:560px;margin:auto;height:100%;padding:70px 16px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden}
+.title{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+/* Buttons */
+.btn{min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--blush),var(--lav));color:#fff;font:inherit;font-size:1rem;cursor:pointer;box-shadow:0 6px 18px rgba(255,140,170,.45);transition:transform .2s}
+.btn:hover,.btn:active{transform:translateY(-2px) scale(1.03)}
+.btn.alt{background:linear-gradient(135deg,var(--baby),var(--lav))}
+
+/* Characters (chibi CSS) */
+.char{position:absolute;width:64px;height:84px;animation:breathe 3s ease-in-out infinite}
+.char::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#ffe2cf;box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
+.char::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50px;height:34px;border-radius:24px 24px 10px 10px}
+.char.boy::before{background:#ffe2cf;box-shadow:inset 0 -10px 0 #6b5ce7}
+.char.boy::after{background:#8fb8ff}
+.char.girl::before{background:#ffe2cf;box-shadow:inset 0 -10px 0 #ff8fb0}
+.char.girl::after{background:var(--blush)}
+.char.small{transform:scale(.8)}
+.char.float{animation:float 3s ease-in-out infinite}
+.char.blush::before{box-shadow:inset 0 -10px 0 #ff8fb0,0 0 0 4px #ffb3c7}
+.char.bounce{animation:bounce .6s}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes bounce{40%{transform:translateY(-22px)}}
+.flower{position:absolute;top:-14px;right:-10px;font-size:1.4rem}
+
+/* Slide 1 */
+.envelope{position:relative;width:200px;height:130px;border:0;background:none;cursor:pointer;animation:float 4s ease-in-out infinite}
+.env-body{position:absolute;inset:0;border-radius:12px;background:linear-gradient(#fff,var(--peach));box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.env-flap{position:absolute;top:0;left:0;right:0;height:60%;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s}
+.envelope.shake{animation:shake .4s}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.invite{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:scale(.8);transition:.6s;pointer-events:none}
+.invite.show{opacity:1;transform:none;pointer-events:auto}
+
+/* Slide 2 world */
+.world{height:100%}
+.house{position:absolute;width:110px;height:110px;background:var(--cream);border-radius:8px;cursor:pointer;transition:transform .4s;border:0}
+.house .roof{position:absolute;top:-30px;left:-8px;right:-8px;height:40px;background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house .char{left:50%;transform:translateX(-50%);bottom:6px}
+.boy-house{left:6%;top:38%;background:#dfeeff}
+.girl-house{right:6%;top:38%;background:#ffe6ef}
+.house:hover{transform:scale(1.05)}
+.link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.link line{stroke:#ffb3c7;stroke-width:.6;stroke-dasharray:2 2;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-8}}
+.glow-link{position:absolute;top:44%;left:50%;transform:translateX(-50%);background:none;border:0;font-size:1.6rem;color:#ff8fb0;cursor:pointer;animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 18px #ff8fb0;transform:translateX(-50%) scale(1.2)}}
+.moon{position:absolute;top:8%;right:8%;font-size:2.4rem;animation:float 5s infinite}
+.world .char.boy.travel{transition:transform 2s ease;transform:translateX(calc(var(--d,0px)))}
+.heart-fly{position:absolute;font-size:1.2rem;pointer-events:none;animation:fly 1.2s ease-out forwards;z-index:3}
+@keyframes fly{to{transform:translateY(-80px) scale(1.4);opacity:0}}
+
+/* Slide 3 gifts */
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+.gift{aspect-ratio:1;border:0;border-radius:20px;background:linear-gradient(135deg,#fff,var(--lav));font-size:2.2rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(120,80,150,.3);transition:transform .25s;position:relative}
+.gift span{font:.8rem var(--sans);color:var(--ink);margin-top:4px}
+.gift:hover,.gift:active{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.gift.locked{background:linear-gradient(135deg,#ddd,#bbb)}
+.gift.opened{opacity:.5}
+
+/* Slide 4 games */
+.arena{position:relative;width:100%;height:260px;border-radius:24px;background:rgba(255,255,255,.85);overflow:hidden;box-shadow:inset 0 0 20px var(--pink)}
+.score{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:600}
+.falling{position:absolute;font-size:1.6rem;cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(300px)}}
+.kiss-track{position:fixed;inset:0;pointer-events:none;z-index:4}
+.kiss{position:absolute;bottom:30%;left:20%;font-size:2rem;transition:left 1.2s ease-in,bottom 1.2s ease-in,opacity 1.2s}
+.kiss.go{left:75%;bottom:45%}
+
+/* Slide 5 cake */
+.cake{position:relative;width:220px;height:170px}
+.cake-body{position:absolute;bottom:0;left:0;right:0;height:110px;border-radius:14px 14px 22px 22px;background:linear-gradient(#fff,var(--peach));box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.candles{position:absolute;bottom:105px;left:0;right:0;display:flex;justify-content:space-around;padding:0 18px}
+.candle{width:12px;height:38px;border:0;border-radius:4px;background:linear-gradient(#fff,var(--pink));position:relative;cursor:pointer}
+.flame{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:10px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffd166;box-shadow:0 0 14px #ffb347;opacity:0;transition:opacity .3s}
+.candle.lit .flame{opacity:1;animation:flicker .3s infinite alternate}
+.candle.out .flame{opacity:0}
+@keyframes flicker{to{transform:translateX(-50%) scaleY(1.15)}}
+.dim{position:fixed;inset:0;background:rgba(10,5,30,.55);pointer-events:none;transition:background 1s;z-index:2}
+.star{position:fixed;font-size:1.2rem;pointer-events:none;animation:fly 2s ease-out forwards;z-index:3}
+
+/* Slide 6 letter */
+.heart-env{font-size:4rem;background:none;border:0;cursor:pointer;animation:beat 1.4s infinite}
+.letter{background:var(--cream);color:var(--ink);padding:22px;border-radius:18px;max-width:100%;min-height:90px;font-family:var(--hand);font-size:1.05rem;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:pre-line}
+.letter:not([hidden]){animation:rise .8s}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+
+/* Dots + modal + speech */
+.dots{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer;min-width:12px}
+.dots button.on{background:#fff;transform:scale(1.3)}
+.modal{position:fixed;inset:0;background:rgba(20,10,40,.6);display:grid;place-items:center;z-index:20;padding:20px}
+.modal-card{background:var(--cream);border-radius:24px;padding:24px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:16px;animation:rise .5s}
+.modal-card img{width:100%;border-radius:12px;border:8px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+/* CUSTOMIZE: replace the photo placeholder in script.js with your real images */
+.speech{position:fixed;z-index:30;background:#fff;color:var(--ink);padding:10px 14px;border-radius:16px;font-size:.95rem;max-width:230px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translate(-50%,-110%);pointer-events:none;animation:rise .3s}
+.speech::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+
+.loader.hide~*{animation:none}
+
+/* Floating flowers and butterflies */
+.flora{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.flora span{position:absolute;bottom:-50px;font-size:1.3rem;opacity:.85;animation:drift linear infinite}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(25px,-55vh) rotate(180deg)}100%{transform:translate(-10px,-110vh) rotate(360deg)}}
+
+/* Characters that keep moving on their own */
+.char.loop{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) scale(1.03)}}
+
+/* Mobile-first sizing */
+html,body{height:100vh;height:100dvh}
+@media (max-width:480px){
+  .scene{padding:64px 12px 84px;gap:12px}
+  .world .title{font-size:1.15rem}
+  .house{width:84px;height:84px}
+  .boy-house{left:4%}
+  .girl-house{right:4%}
+  .envelope{width:170px;height:112px}
+  .btn{padding:12px 18px;font-size:.95rem}
+  .cake{transform:scale(.85)}
+  .arena{height:220px}
+  .gift span{font-size:.7rem}
+  .char.small{transform:scale(.7)}
+}
+
+/* World slide layout: title on top, houses in the middle, button at the bottom */
+.world .title{position:absolute;top:12%;left:16px;right:16px;z-index:2;font-size:clamp(1.2rem,4.5vw,1.7rem)}
+.world .btn{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);z-index:2}
+.world .btn:hover,.world .btn:active{transform:translateX(-50%) translateY(-2px) scale(1.03)}
+.world .glow-link{top:56%;z-index:2}
+.world .house{top:36%}
+
+/* The hidden attribute must always hide, even when a class sets display */
+[hidden]{display:none!important}
+
+/* Mobile + accessibility */
+@media (max-width:480px){.gift-grid{gap:10px}.house{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
